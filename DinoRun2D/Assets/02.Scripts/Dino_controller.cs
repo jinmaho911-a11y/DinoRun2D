@@ -1,117 +1,120 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
-
-public class Dino_controller : MonoBehaviour
+using UnityEngine.Rendering;
+public class DinoController : MonoBehaviour
 {
-    public float jumpForce; // 얼마만큼의 힘으로 점프한건가
-    public bool isGrounded; // 땅에 닿아있는지 확인하는 변수
-    public bool isDown; // 아래 키 누른 상태냐?
+    public float jumpForce;   // 얼마만큼의 힘으로 점프 할건가
+    public bool isGrounded;  //  땅에 닿았나 안 닿았나
+    public bool isDown;  // 아래키를 누른 상태인가 아닌가
+    public bool isAirDown;  //  공중에서 아래 키를 눌렀는가?
+    // offset과 size 값을 저장할 변수
     private Vector2 savedOffset;
-    private Vector2 saveedSize;
+    private Vector2 savedSize;
+    // BoxCollider2D를 참조할 변수
     private BoxCollider2D boxCollider;
-    private Rigidbody2D rigid2D;
 
+    private Animator anim;
+    private Rigidbody2D rb;
 
-    public Transform groundCheckPoint; // 빨간 점의 위치
-    public LayerMask whatIsGround; //Ground인지 비쿄할 Layermask
-
-
-    private Animator anim; // 애니메이터를 가져오기 위한 변수
-   void Start()
+    public Transform groundCheckPoint;  //  빨간 점의 위치
+    public LayerMask whatIsGround;  // Ground인지 비교할 LayerMask  아까 추가한 Ground Layer를 세팅해줄거임
+    void Start()
     {
         boxCollider = GetComponent<BoxCollider2D>();
         anim = GetComponent<Animator>();
-        rigid2D = GetComponent<Rigidbody2D>();
+        rb = GetComponent<Rigidbody2D>();
 
         SaveColliderSettings();
 
+        // 지난번에 했던 것을 떠올리면 처음에는 Run 상태로 세팅 해보세요
         anim.SetBool("isground", true);
     }
-    // Update is called once per frame
     void Update()
     {
-        isGrounded = Physics2D.OverlapCircle(groundCheckPoint.position, 0.05f, whatIsGround);
+        isGrounded = Physics2D.OverlapCircle(groundCheckPoint.position, 0.2f, whatIsGround);
 
-        // Space 키를 눌렀을때 점프 애니메이션 실행
-
-        // Space 키를 땔 때 다시 RUn 애니메이션 실행
-        if (Input.GetKeyDown(KeyCode.Space) && isGrounded && !isDown)
+        if (isGrounded)
         {
-            //rigid2D.AddForce(Vector3.up * jumpPorce);
-
-            rigid2D.linearVelocity = new Vector2(rigid2D.linearVelocity.x, jumpForce); // DIno의 가속도를 y방향으로 jumpForce 마냥 준다
-
+            rb.gravityScale = 5f;
         }
-        if (Input.GetKeyDown(KeyCode.DownArrow) && isGrounded.Equals(true)) // 땅에 닿은 상태에서 아래 화살표
-        {
 
+        // Space바 키를 누르면 Jump 실행
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded.Equals(true) && isDown.Equals(false))
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);  // Dino의 가속도를 y방향으로 JumpForce만큼 준다
+            isAirDown = false;  // 공중 아래 누르기 초기화
+        }
+
+        if (Input.GetKeyDown(KeyCode.DownArrow) && isGrounded.Equals(true) && isDown.Equals(false))  //땅에 닿은 상태에서 아래 화살표 키를 누르면.
+        {
             SetDownArrowDown();
             isDown = true;
-
         }
-        //if (Input.GetKeyDown(KeyCode.DownArrow) && isGrounded.Equals(true) && isAirDown.Equals(false)) // 땅에 닿은 상태에서 아래 화살표
-        //{
-        //    rigid2D.gravityScale = 10f;
-        //    isDown = true;
-        //    isAirDown = true;
-        //}
-        //else if (Input.GetKeyUp(KeyCode.DownArrow) && isAirDown.Equals(true) && isGrounded.Equals(false))
-        //{
-        //    rigid2D.gravityScale = 5f;
-        //    isDown = false;
-        //    SetDownArrowUp();
-        //}
-            if (Input.GetKeyUp(KeyCode.DownArrow)) // DIno에니메이터에서 조건 isDown을 true로
-                
+
+        // --- 공중에서 아래 키 누르거나 눌렀다가 떼거나 했을 때 작동하는 조건문
+        if (Input.GetKeyDown(KeyCode.DownArrow) && isGrounded.Equals(false) && isAirDown.Equals(false))  //  공중에서 아래 화살표 키를 누르면.
+        {
+            rb.gravityScale = 10f;
+            isDown = true;
+            isAirDown = true;
+        }
+        else if (Input.GetKeyUp(KeyCode.DownArrow) && isAirDown.Equals(true) && isGrounded.Equals(false) && isDown.Equals(true))
+        {
+            // 공중 상태에서  Down키를 눌렀다가 뗐으면
+            rb.gravityScale = 5f;
+            isDown = false;
+            SetDownArrowUp();
+        }
+        else if (isDown.Equals(true)&&isAirDown.Equals(true) && isGrounded.Equals(true))
+        {
+            // 공중에서 Down키를 눌렀다가 떼지 않은 상태로 땅에 닿으면
+            isAirDown = false;
+            SetDownArrowDown();
+        }
+
+        // 땅에 닿은 상태에서 Down키를 떼면
+        if (Input.GetKeyUp(KeyCode.DownArrow) && isDown.Equals(true) && isGrounded.Equals(true) && isAirDown.Equals(false)) // 아래 화살표 키를 떼면
         {
             SetDownArrowUp();
             isDown = false;
-
-      
-        }
-        if (Input.GetKey(KeyCode.DownArrow) && !isGrounded)
-        {
-            rigid2D.linearVelocity = new Vector2(
-                rigid2D.linearVelocity.x,
-                -15f
-            );
         }
 
-
-
-        anim.SetBool("isground", isGrounded); // isGroundede의 값에 따라 자동으로 애니메이션 세팅
-
+        anim.SetBool("isground", isGrounded); // isGrounded의 값에 따라 자동으로 애니메이션 세팅
     }
-
-    void SaveColliderSettings ()
+    void SaveColliderSettings()
     {
-        // 저장된 offset과 size 값을 BoxCollider2D에 다시 적용
+        // 현재 offset과 size 값을 저장
         savedOffset = boxCollider.offset;
-        saveedSize = boxCollider.size;
+        savedSize = boxCollider.size;
     }
-
     void LoadColliderSettings()
     {
+        // 저장된 offset과 size 값을 BoxCollider2D에 다시 적용
         boxCollider.offset = savedOffset;
-        boxCollider.size = saveedSize;
+        boxCollider.size = savedSize;
     }
     void SetDownArrowDown()
     {
-        anim.SetBool("isDown", true);       //Dino 애니메이터에서 조건 isDown을 true로
+        anim.SetBool("isDown", true); // Dino에니메이터에서 조건 isDown을 true로
         boxCollider.offset = new Vector2(0, -0.25f);
-        boxCollider.size = new Vector2(1.39f,0.76f);
+        boxCollider.size = new Vector2(1.39f, 0.76f);
     }
     void SetDownArrowUp()
     {
-        anim.SetBool("isDown", false);  //Dino애니메이터에서 조간 isDown을 false로
+        anim.SetBool("isDown", false);  // Dino에니메이터에서 조건 isDown을 false로
         LoadColliderSettings();
     }
-    void OnDrawGizmos()// 범위그리기
+    void OnDrawGizmos() // 범위 그리기
     {
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(groundCheckPoint.position, 0.2f);
     }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        Debug.Log("뭔가 충돌했다!!");
+    }
+
 }
+
 //Rigidbody: 예는 알지? 물리적 속성을 오브젝트에 부여하는거야 중력에 영향을 받게 하지
 
 //collider: 예는 충돌 영역을 정의하는거야 물리적인 상호작용을 하기 위해 필요하지 Trigger 속성에 충돌하면 충돌 감지는 하지만 물리적 반응 없이 이벤트만 발생시켜
