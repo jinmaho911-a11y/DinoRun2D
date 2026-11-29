@@ -16,14 +16,14 @@ public class Dino_controller : MonoBehaviour
 
 
     private Animator anim; // 애니메이터를 가져오기 위한 변수
-    void Start()
+   void Start()
     {
         boxCollider = GetComponent<BoxCollider2D>();
         anim = GetComponent<Animator>();
-        //처음은 달리는 상태여야 합니다
         rigid2D = GetComponent<Rigidbody2D>();
-        
-        //지난번에 했던것을 떠올리며 처음에는 Run 상태로 새팅해보세요
+
+        SaveColliderSettings();
+
         anim.SetBool("isground", true);
     }
     // Update is called once per frame
@@ -43,12 +43,10 @@ public class Dino_controller : MonoBehaviour
             if(Input.GetKeyDown(KeyCode.DownArrow) && isGrounded.Equals(true)) // 땅에 닿은 상태에서 아래 화살표
         {
             SetDownArrowDown();
-            anim.SetBool("isDown", true);
         }
             if(Input.GetKeyUp(KeyCode.DownArrow)) // DIno에니메이터에서 조건 isDown을 true로
         {
-            SetDownArrowup();
-            anim.SetBool("isDown", false);
+            SetDownArrowUp();
         }
 
 
@@ -58,8 +56,26 @@ public class Dino_controller : MonoBehaviour
 
     void SaveColliderSettings ()
     {
+        // 저장된 offset과 size 값을 BoxCollider2D에 다시 적용
         savedOffset = boxCollider.offset;
         saveedSize = boxCollider.size;
+    }
+
+    void LoadColliderSettings()
+    {
+        boxCollider.offset = savedOffset;
+        boxCollider.size = saveedSize;
+    }
+    void SetDownArrowDown()
+    {
+        anim.SetBool("isDown", true);       //Dino 애니메이터에서 조건 isDown을 true로
+        boxCollider.offset = new Vector2(0, -0.25f);
+        boxCollider.size = new Vector2(1.39f, 0.76f);
+    }
+    void SetDownArrowUp()
+    {
+        anim.SetBool("isDown", false);  //Dino애니메이터에서 조간 isDown을 false로
+        LoadColliderSettings();
     }
     void OnDrawGizmos()// 범위그리기
     {
