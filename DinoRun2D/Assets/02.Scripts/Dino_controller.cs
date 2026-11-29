@@ -40,12 +40,14 @@ public class Dino_controller : MonoBehaviour
        
             rigid2D.linearVelocity = new Vector2(rigid2D.linearVelocity.x, jumpForce); // DIno의 가속도를 y방향으로 jumpForce 마냥 준다
         }
-            if(Input.GetKeyDown(KeyCode.DownArrow) && isGrounded.Equals(true))
+            if(Input.GetKeyDown(KeyCode.DownArrow) && isGrounded.Equals(true)) // 땅에 닿은 상태에서 아래 화살표
         {
+            SetDownArrowDown();
             anim.SetBool("isDown", true);
         }
-            if(Input.GetKeyUp(KeyCode.DownArrow))
+            if(Input.GetKeyUp(KeyCode.DownArrow)) // DIno에니메이터에서 조건 isDown을 true로
         {
+            SetDownArrowup();
             anim.SetBool("isDown", false);
         }
 
