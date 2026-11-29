@@ -744,7 +744,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dino_controller
   jumpForce: 5
-  isGrounded: 0
+  isGrounded: 1
   isDown: 0
   groundCheckPoint: {fileID: 2030004574}
   whatIsGround:
