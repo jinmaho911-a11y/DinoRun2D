@@ -55,6 +55,7 @@
   <ItemGroup>
     <Compile Include="Assets\02.Scripts\Scroll.cs" />
     <Compile Include="Assets\02.Scripts\Dino_controller.cs" />
+    <Compile Include="Assets\02.Scripts\ObstacleController.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">

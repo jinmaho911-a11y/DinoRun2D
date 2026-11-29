@@ -11,6 +11,7 @@ public class Dino_controller : MonoBehaviour
     private BoxCollider2D boxCollider;
     private Rigidbody2D rigid2D;
 
+
     public Transform groundCheckPoint; // 빨간 점의 위치
     public LayerMask whatIsGround; //Ground인지 비쿄할 Layermask
 
@@ -30,27 +31,55 @@ public class Dino_controller : MonoBehaviour
     void Update()
     {
         isGrounded = Physics2D.OverlapCircle(groundCheckPoint.position, 0.05f, whatIsGround);
-            
-            // Space 키를 눌렀을때 점프 애니메이션 실행
 
-            // Space 키를 땔 때 다시 RUn 애니메이션 실행
-            if (Input.GetKeyDown(KeyCode.Space)&& isGrounded)
+        // Space 키를 눌렀을때 점프 애니메이션 실행
+
+        // Space 키를 땔 때 다시 RUn 애니메이션 실행
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded && !isDown)
         {
             //rigid2D.AddForce(Vector3.up * jumpPorce);
-       
+
             rigid2D.linearVelocity = new Vector2(rigid2D.linearVelocity.x, jumpForce); // DIno의 가속도를 y방향으로 jumpForce 마냥 준다
+
         }
-            if(Input.GetKeyDown(KeyCode.DownArrow) && isGrounded.Equals(true)) // 땅에 닿은 상태에서 아래 화살표
+        if (Input.GetKeyDown(KeyCode.DownArrow) && isGrounded.Equals(true)) // 땅에 닿은 상태에서 아래 화살표
         {
+
             SetDownArrowDown();
+            isDown = true;
+
         }
-            if(Input.GetKeyUp(KeyCode.DownArrow)) // DIno에니메이터에서 조건 isDown을 true로
+        //if (Input.GetKeyDown(KeyCode.DownArrow) && isGrounded.Equals(true) && isAirDown.Equals(false)) // 땅에 닿은 상태에서 아래 화살표
+        //{
+        //    rigid2D.gravityScale = 10f;
+        //    isDown = true;
+        //    isAirDown = true;
+        //}
+        //else if (Input.GetKeyUp(KeyCode.DownArrow) && isAirDown.Equals(true) && isGrounded.Equals(false))
+        //{
+        //    rigid2D.gravityScale = 5f;
+        //    isDown = false;
+        //    SetDownArrowUp();
+        //}
+            if (Input.GetKeyUp(KeyCode.DownArrow)) // DIno에니메이터에서 조건 isDown을 true로
+                
         {
             SetDownArrowUp();
+            isDown = false;
+
+      
+        }
+        if (Input.GetKey(KeyCode.DownArrow) && !isGrounded)
+        {
+            rigid2D.linearVelocity = new Vector2(
+                rigid2D.linearVelocity.x,
+                -15f
+            );
         }
 
 
-    anim.SetBool("isground", isGrounded); // isGroundede의 값에 따라 자동으로 애니메이션 세팅
+
+        anim.SetBool("isground", isGrounded); // isGroundede의 값에 따라 자동으로 애니메이션 세팅
 
     }
 
@@ -70,7 +99,7 @@ public class Dino_controller : MonoBehaviour
     {
         anim.SetBool("isDown", true);       //Dino 애니메이터에서 조건 isDown을 true로
         boxCollider.offset = new Vector2(0, -0.25f);
-        boxCollider.size = new Vector2(1.39f, 0.76f);
+        boxCollider.size = new Vector2(1.39f,0.76f);
     }
     void SetDownArrowUp()
     {
