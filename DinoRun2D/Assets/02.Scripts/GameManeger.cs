@@ -1,5 +1,6 @@
 
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class GameManeger : MonoBehaviour
 {
@@ -19,8 +20,7 @@ public class GameManeger : MonoBehaviour
         spawnTimer = 0;
         spawnInterval = 1f; // 추가!
 
-        spawnPoints = GameObject.Find("ObstacleSpawnPoints")
-            .GetComponentsInChildren<Transform>();
+        spawnPoints = GetComponentsInChildren<Transform>();
     }
 
     // Update is called once per frame
@@ -54,3 +54,15 @@ public class GameManeger : MonoBehaviour
         }
     }
 }
+//ConstantForce Pixel Size (픽셀 고정 크기)
+//    UI 요소의 크기가 화면 크기와 관계 없이 고정된 픽셀 단위로 유지
+//    2.Scale With Screen Size (화면 크기에 맞춰서 크기 조정)
+//    UI 요소의 크기를 화면 크기에 따라 자동으로 조정합니다.
+//    (이 옵션을 샌새는 가장 많이 쓰심)
+
+//    3.Consatnt Physical Size (물리적 크기 고정)
+//    UI 크기를 디바이스의 물리적 크기(DPI)에 따라 조정합니다.
+
+
+//Panel 유니티의 UI 시스템에서 사용하는 기본적인 UI 요소중 하나로 UI 요소들을 그룹화하고 정리하는 데 유용하게 사용됩니다
+    //Panel은 다양한 UI 컴포넌트를 담을 수 있는 컨테이너 역할을 하며, 사용자가 인터페이스를 구성하고 레이아웃을 정리할때 중요한 역할을 합니다.

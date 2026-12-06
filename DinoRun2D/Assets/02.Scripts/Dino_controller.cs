@@ -110,17 +110,15 @@ public class DinoController : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Obstacle"))
+        if (collision.gameObject.CompareTag("Obstati"))
         {
             // 충돌한 오브젝트가 "Obstacle" 태그를 가지고 있는지 확인
             Debug.Log("뭔가 충돌했다!!");
         }
         else
         {
-            // 충돌한 오브젝트가 "Obstacle" 태그를 가지고 있지 않은 경우
-            Debug.Log("충돌했지만 장애물이 아님: " + collision.gameObject.name);
+            Debug.Log("점수 획득!");
         }
-        Debug.Log("점수 획득!");
     }
 
 }
