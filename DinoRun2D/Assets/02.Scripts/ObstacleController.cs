@@ -20,3 +20,8 @@ public class ObstacleController : MonoBehaviour
         }
     }
 }
+
+
+
+// 5개의 장애물 중 1개를 선택
+// 선택한 장애물에 맞게 생성 포인트 연결

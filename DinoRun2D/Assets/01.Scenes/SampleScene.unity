@@ -472,7 +472,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec1cc16e54f69034aa5fa7a37211053d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scroll
-  scrollSpeedX: 2
+  scrollSpeedX: 5
   isCloud: 1
   cloudScrollSpeedX: 0.5
 --- !u!212 &771603442
@@ -591,7 +591,7 @@ Transform:
   m_GameObject: {fileID: 1419212409}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 11, y: 0, z: 0}
+  m_LocalPosition: {x: 11, y: -2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -644,7 +644,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Scroll
   scrollSpeedX: 2
   isCloud: 1
-  cloudScrollSpeedX: 0.5
+  cloudScrollSpeedX: 6
 --- !u!212 &1537004546
 SpriteRenderer:
   serializedVersion: 3
@@ -989,6 +989,7 @@ MonoBehaviour:
   - {fileID: 282299062197364057, guid: 53187c0cf9144ee4bbff2a43571b9212, type: 3}
   - {fileID: 4776844698328626730, guid: f2e1039140ea0b442b1ad43d60246f04, type: 3}
   - {fileID: 5217328318421083790, guid: e6cab850dc8527c4fa3b13801e564559, type: 3}
+  isSpawning: 1
 --- !u!4 &1854103434
 Transform:
   m_ObjectHideFlags: 0
@@ -1090,7 +1091,7 @@ Transform:
   m_GameObject: {fileID: 1946426306}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.33847, y: -1.5540199, z: 0}
+  m_LocalPosition: {x: 0.33847, y: -1.5, z: 0}
   m_LocalScale: {x: 18, y: 2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1167,7 +1168,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2021446318}
   m_Layer: 0
-  m_Name: SponPoints
+  m_Name: SpawnPoints
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1269,9 +1270,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec1cc16e54f69034aa5fa7a37211053d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scroll
-  scrollSpeedX: 2
+  scrollSpeedX: 8
   isCloud: 1
-  cloudScrollSpeedX: 0.5
+  cloudScrollSpeedX: 3
 --- !u!212 &2121595205
 SpriteRenderer:
   serializedVersion: 3
