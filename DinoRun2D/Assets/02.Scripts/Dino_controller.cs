@@ -40,6 +40,7 @@ public class DinoController : MonoBehaviour
         // Space바 키를 누르면 Jump 실행
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded.Equals(true) && isDown.Equals(false))
         {
+            GetComponent<AudioSource>().Play();
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);  // Dino의 가속도를 y방향으로 JumpForce만큼 준다
             isAirDown = false;  // 공중 아래 누르기 초기화
         }
@@ -112,8 +113,8 @@ public class DinoController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Obstati"))
         {
-            // 충돌한 오브젝트가 "Obstacle" 태그를 가지고 있는지 확인
-            Debug.Log("뭔가 충돌했다!!");
+            anim.SetTrigger("idDie");
+            GameManeger.instance.GameOver();
         }
         else if (collision.CompareTag("Point"))
         {

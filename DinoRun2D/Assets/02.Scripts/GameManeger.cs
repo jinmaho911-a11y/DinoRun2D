@@ -1,6 +1,7 @@
 
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManeger : MonoBehaviour
 {
@@ -9,19 +10,26 @@ public class GameManeger : MonoBehaviour
     public Transform[] spawnPoints; // 장애물 생성 위치 배열
     public GameObject[] obstacles;  // 장애물 오브젝트 배열
 
-    private float spawnTimer;
-    public float spawnDelay; // 최초 장애물 생성 대기 시간
-    private int spawnTracker;
-    public float spawnInterval; // 장애물 생성 간격
+  
 
     public GameObject gameOver_Panel; // 게임 오버 시 활성화할 패널
     public TextMeshProUGUI bestScore_text;
     public TextMeshProUGUI endScore_text;
 
     public bool isSpawning;
+    private float spawnTimer;
+    public float spawnDelay; // 최초 장애물 생성 대기 시간
+    private int spawnTracker;
+    public float spawnInterval; // 장애물 생성 간격
 
     public int mainScore; // 점수 변수
     public TextMeshProUGUI mainScore_text; // 점수 UI 텍스트
+
+    //소리변수
+    public AudioSource jump;
+    public AudioSource point;
+    public AudioSource SE;
+
 
     private void Awake()
     {
@@ -93,12 +101,37 @@ public class GameManeger : MonoBehaviour
 
     public void Score_UI_Update()
     {
+        SE.clip = point.clip;
+        SE.Play(); 
         mainScore++; // 점수 1 증가
 
         mainScore_text.text = "스코어 : " + mainScore.ToString();
         // 증가한 점수를 UI 텍스트에 출력
     }
+    public void GameOver()
+    {
+        SE.clip = point.clip;
+        SE.Play();
+        Time.timeScale = 0; // 게임 시간 정지
+
+        if(mainScore > PlayerPrefs.GetInt("BestScore", 0)) // 현재 점수가 저장된 최고 점수보다 높으면
+        {
+            PlayerPrefs.SetInt("BestScore", mainScore); // 최고 점수 갱신
+        }
+
+        bestScore_text.text = "Best Score : " + PlayerPrefs.GetInt("BestScore", 0).ToString();
+        endScore_text.text = "Score : " + mainScore.ToString();
+
+        gameOver_Panel.SetActive(true); // 게임 오버 패널 활성화
+    }
+
+    public void RestartGame()
+    {
+        Time.timeScale = 1; // 게임 시간 재개
+        SceneManager.LoadScene("GameScene"); // 현재 씬 재로드
+    }
 }
+
 
 //ConstantForce Pixel Size (픽셀 고정 크기)
 //    UI 요소의 크기가 화면 크기와 관계 없이 고정된 픽셀 단위로 유지
@@ -135,3 +168,19 @@ public class GameManeger : MonoBehaviour
 //    설명:timeScaale이 0으로 설정되면 물리 엔진이 더 이상 업데이트 되지 않으므로 게임 내에서 물리적으로 움직이는 오브젝트는 멈춥니다.
 //영향:Rigbody의 움직임
 
+//if(mainScore > PlaterPrefs.GetInt("BestScore", 0)) // 현재 메인 점수가 저장돼 있던 베스트 점수(없다면 기본값 0 ) 보다 높다면
+//{
+    //PlayerPrefs.SetInt("BestScore", mainScore); // 최고 점수 갱신 후 저장
+//}
+
+//PlayerPrefs는 유니티에서 간단한 데이터 저장을 위해 제공하는 클래스입니다.
+    //주로 게임 설정, 사용자 정보, 게임의 진행 상태 등을 저장하는 데 사용됩니다.
+    //PlayerPrefs는 영구 저장소에 데이터를 키-값 쌍의 형태로 저장하며 게임을 종료하거나 재시작해도 저장된 데이터 유지 가능 임마 근데 저장 용량 제한 되어 있음 그래서 주의 필요 암호화 안됨 
+
+//플랫폼 의존성 단점:예는 플랫폼에 따라 데이터가 저장 되는 방식이 다르므로 플랫폼에 따른 차이를 염두해 두어야 한다
+//    예를 들어 윈도우에서는 레지스트리에 저장되어 있지만 안드로이드에서는 파일 시스템을 쓴다
+
+
+
+
+//장애물 1초마다 1개 말고 랜덤하게 ㄱㄱ
