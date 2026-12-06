@@ -115,9 +115,9 @@ public class DinoController : MonoBehaviour
             // 충돌한 오브젝트가 "Obstacle" 태그를 가지고 있는지 확인
             Debug.Log("뭔가 충돌했다!!");
         }
-        else
+        else if (collision.CompareTag("Point"))
         {
-            Debug.Log("점수 획득!");
+            GameManeger.instance.Score_UI_Update();
         }
     }
 
